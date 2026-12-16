@@ -54,7 +54,7 @@ const CTA = () => {
     {/* Image */}
     <div className="relative h-[45svh] min-h-[260px] w-full shrink-0 overflow-hidden sm:h-[50svh] sm:max-h-[520px] lg:h-auto lg:max-h-none lg:min-h-full lg:w-1/2">
       <Image
-        src="/cta.jpg"
+        src="/cta.jpeg"
         alt="LoisBanks Beauty"
         fill
         sizes="(min-width: 1024px) 50vw, 100vw"

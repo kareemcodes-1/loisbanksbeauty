@@ -34,6 +34,8 @@ export default function ContactSection({ data, onChange }: Props) {
             className="h-11 rounded-xl border-black/10"
             required
           />
+
+          
         </div>
 
         <div className="space-y-2">
