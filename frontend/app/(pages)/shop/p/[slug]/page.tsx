@@ -1,10 +1,12 @@
 import { notFound } from "next/navigation";
 
-import { getProductBySlug, getProducts } from "@/actions/product.actions";
+import { getProducts } from "@/actions/product.actions";
 import {
   getProductReviews,
   getReviewEligibility,
 } from "@/actions/review.actions";
+import { getProduct } from "@/lib/get-product";
+
 import ProductGallery from "./components/product-gallery";
 import ProductInfo from "./components/product-info";
 import ProductReviews from "./components/product-reviews";
@@ -17,8 +19,7 @@ interface ProductPageProps {
 
 export default async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
-
-  const product = await getProductBySlug(slug);
+  const product = await getProduct(slug);
 
   if (!product) {
     notFound();

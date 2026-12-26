@@ -1,23 +1,24 @@
 import type { Metadata } from "next";
 import Testimonials from "@/app/components/testimonials";
 
-
 export const metadata: Metadata = {
-  title: "Shop Luxury Hair, Beauty Essentials & Athleisure",
+  title: {
+    default: "Buy Human Hair Wigs in Lagos, Nigeria",
+    template: "%s | LoisBanks Beauty",
+  },
   description:
-    "Shop premium human hair wigs, beauty essentials and athleisure wear curated for women. Based in Lekki, Lagos, delivering worldwide.",
-  alternates: { canonical: "/shop" },
+    "Shop premium human hair wigs from LoisBanks Beauty. Order online with worldwide delivery or visit our store in Lekki, Lagos.",
 };
 
-export default function RootLayout({
+export default function ShopLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-        <>
-        {children}
-        <Testimonials />
-        </>
+    <>
+      {children}
+      <Testimonials />
+    </>
   );
 }

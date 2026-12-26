@@ -1,4 +1,11 @@
-import Script from "next/script";
+const siteUrl = "https://loisbanksbeauty.com";
+
+const navigation = [
+  { name: "Home", path: "" },
+  { name: "Shop", path: "/shop" },
+  { name: "About", path: "/about" },
+  { name: "Contact", path: "/contact" },
+];
 
 export default function WebsiteSchema() {
   const schema = {
@@ -6,45 +13,19 @@ export default function WebsiteSchema() {
     "@type": "WebSite",
     name: "LoisBanks Beauty",
     alternateName: "LoisBanks",
-    url: "https://loisbanksbeauty.com",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: "https://loisbanksbeauty.com/shop?search={search_term_string}",
-      },
-      "query-input": "required name=search_term_string",
-    },
-    hasPart: [
-      {
-        "@type": "SiteNavigationElement",
-        name: "Home",
-        url: "https://loisbanksbeauty.com",
-      },
-      {
-        "@type": "SiteNavigationElement",
-        name: "Shop",
-        url: "https://loisbanksbeauty.com/shop",
-      },
-      {
-        "@type": "SiteNavigationElement",
-        name: "About",
-        url: "https://loisbanksbeauty.com/about",
-      },
-      {
-        "@type": "SiteNavigationElement",
-        name: "Contact",
-        url: "https://loisbanksbeauty.com/contact",
-      },
-    ],
+    url: siteUrl,
+    hasPart: navigation.map(({ name, path }) => ({
+      "@type": "SiteNavigationElement",
+      name,
+      url: `${siteUrl}${path}`,
+    })),
   };
 
   return (
-    <Script
-      id="website-schema"
+    <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(schema),
+        __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
       }}
     />
   );

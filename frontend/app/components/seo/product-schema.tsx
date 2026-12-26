@@ -56,12 +56,11 @@ export default function ProductSchema({
   };
 
   return (
-    <Script
-      id={`product-schema-${slug}`}
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
-      }}
-    />
-  );
+  <script
+    type="application/ld+json"
+    dangerouslySetInnerHTML={{
+      __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+    }}
+  />
+);
 }

@@ -1,17 +1,12 @@
 import type { Metadata } from "next";
-import { cache } from "react";
 
-import { getProductBySlug } from "@/actions/product.actions";
 import ProductSchema from "@/app/components/seo/product-schema";
+import { getProduct } from "@/lib/get-product";
 
 interface ProductLayoutProps {
   children: React.ReactNode;
   params: Promise<{ slug: string }>;
 }
-
-// The layout and generateMetadata both need the product.
-// cache() makes sure it's only loaded once per request.
-const getProduct = cache(getProductBySlug);
 
 export async function generateMetadata({
   params,
@@ -19,7 +14,6 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-
   const product = await getProduct(slug);
 
   if (!product) {
@@ -30,19 +24,26 @@ export async function generateMetadata({
     };
   }
 
+  const url = `/shop/p/${product.slug}`;
   const image = product.media.find((item) => item.type === "image")?.url;
 
   // Search results cut descriptions off at about 155 characters
-  const description = product.description.replace(/\s+/g, " ").trim().slice(0, 155);
+  const description = product.description
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 155);
 
   return {
     title: product.name,
     description,
-    alternates: { canonical: `/shop/${product.slug}` },
+    alternates: { canonical: url },
     openGraph: {
+      type: "website",
+      siteName: "LoisBanks Beauty",
+      locale: "en_NG",
       title: product.name,
       description,
-      url: `/shop/${product.slug}`,
+      url,
       images: image ? [{ url: image }] : undefined,
     },
     twitter: {
@@ -59,7 +60,6 @@ export default async function ProductLayout({
   params,
 }: ProductLayoutProps) {
   const { slug } = await params;
-
   const product = await getProduct(slug);
 
   if (!product) {

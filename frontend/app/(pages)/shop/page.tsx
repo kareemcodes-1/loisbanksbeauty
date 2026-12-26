@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import { getProducts } from "@/actions/product.actions";
 import { getCollections } from "@/actions/collection.actions";
 
@@ -16,12 +18,40 @@ interface ShopPageProps {
   }>;
 }
 
-export default async function ShopPage({
+const parsePage = (value?: string) =>
+  Math.max(1, Math.floor(Number(value)) || 1);
+
+const parsePrice = (value?: string) => {
+  if (!value) return undefined;
+  const price = Number(value);
+  return Number.isFinite(price) && price >= 0 ? price : undefined;
+};
+
+export async function generateMetadata({
   searchParams,
-}: ShopPageProps) {
+}: ShopPageProps): Promise<Metadata> {
+  const params = await searchParams;
+  const page = parsePage(params.page);
+
+  const isFiltered = Boolean(
+    params.collections ||
+      params.availability ||
+      params.minPrice ||
+      params.maxPrice ||
+      (params.sort && params.sort !== "default"),
+  );
+
+  return {
+    alternates: {
+      canonical: !isFiltered && page > 1 ? `/shop?page=${page}` : "/shop",
+    },
+  };
+}
+
+export default async function ShopPage({ searchParams }: ShopPageProps) {
   const params = await searchParams;
 
-  const currentPage = Math.max(1, Number(params.page) || 1);
+  const currentPage = parsePage(params.page);
 
   const collections = params.collections
     ? params.collections.split(",").filter(Boolean)
@@ -36,15 +66,8 @@ export default async function ShopPage({
         )
     : [];
 
-  const minPrice =
-    params.minPrice !== undefined
-      ? Number(params.minPrice)
-      : undefined;
-
-  const maxPrice =
-    params.maxPrice !== undefined
-      ? Number(params.maxPrice)
-      : undefined;
+  const minPrice = parsePrice(params.minPrice);
+  const maxPrice = parsePrice(params.maxPrice);
 
   const sort =
     params.sort === "price-asc" || params.sort === "price-desc"

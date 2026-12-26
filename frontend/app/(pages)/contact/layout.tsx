@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import FAQ from "@/app/components/faq";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
+  title: "Contact Our Wig Store in Lekki, Lagos",
   description:
-    "Get in touch with LoisBanks Beauty. Questions about luxury human hair wigs, orders, consultations or delivery? We're here to help — reach out today.",
+    "Contact LoisBanks Beauty or visit us at Jubilee Mall, Lekki Phase 1, Lagos, for human hair wigs, orders and delivery questions.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactLayout({

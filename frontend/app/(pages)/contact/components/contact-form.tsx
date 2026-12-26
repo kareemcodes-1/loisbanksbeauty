@@ -70,10 +70,15 @@ export default function ContactForm() {
       href: "tel:+2348105001284",
     },
     {
-      icon: MapPin,
-      value: "1st floor, Jubilee mall, Admiralty way, Lekki phase 1",
-      href: "https://www.google.com/maps/search/?api=1&query=1st%20floor%2C%20Jubilee%20mall%2C%20Admiralty%20way%2C%20Lekki%20phase%201%2C%20Lagos%2C%20Nigeria"
-    },
+  icon: MapPin,
+  value: "1st Floor, Jubilee Mall, Admiralty Way, Lekki Phase 1, Lagos",
+  href:
+    "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent(
+      "LoisBanks Beauty, Jubilee Mall, Admiralty Way, Lekki Phase 1, Lagos",
+    ),
+  external: true,
+},
   ];
 
   return (
@@ -83,9 +88,9 @@ export default function ContactForm() {
         <div className="flex flex-col gap-4 sm:gap-6">
           <span className="subtitle">Contact Us</span>
 
-          <h2 className="heading-1 max-w-[min(37.5rem,100%)] text-black">
-            Let&apos;s Talk Beauty
-          </h2>
+          <h1 className="heading-1 max-w-[min(37.5rem,100%)] text-black">
+  Let&apos;s Talk Beauty
+</h1>
 
           <div className="flex flex-col gap-4 pt-2 sm:gap-5 sm:pt-4">
             {contactItems.map((item, i) => {
@@ -99,11 +104,18 @@ export default function ContactForm() {
 
                   {item.href ? (
                     <a
-                      href={item.href}
-                      className="break-words text-[0.95rem] text-black/90 transition-opacity font-medium hover:opacity-60 sm:text-[1.1rem]"
-                    >
-                      {item.value}
-                    </a>
+  href={item.href}
+  target={item.external ? "_blank" : undefined}
+  rel={item.external ? "noopener noreferrer" : undefined}
+  className="min-w-0 break-words text-[0.95rem] font-medium text-black/90 transition-opacity hover:opacity-60 sm:text-[1.1rem]"
+>
+  {item.value}
+  {item.external && (
+    <span className="mt-1 block text-sm text-[#FD3F92] underline">
+      Get directions
+    </span>
+  )}
+</a>
                   ) : (
                     <p className="break-words text-[0.95rem] text-black/90 sm:text-[1.1rem]">
                       {item.value}
